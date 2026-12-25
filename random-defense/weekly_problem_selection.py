@@ -13,6 +13,11 @@ from solvedac_api import (
 EXCLUDED_TAGS = COMMON_EXCLUDED_TAGS | {"math"}
 
 
+def exclusion_path(tier):
+    name = {"s": "silver", "g": "gold"}[tier]
+    return PROJECT_ROOT / (os.getenv(f"EXCLUDE_{name.upper()}_PATH") or f"random-defense/exclude_{name}.txt")
+
+
 def load_exclude_list(file_path):
     """파일에서 문제 번호들을 읽어 집합으로 반환한다."""
     if not file_path.exists():
@@ -52,8 +57,8 @@ def select_problems(credentials, tier, group_name, exclude_set):
 def main():
     try:
         credentials = load_credentials()
-        silver_path = PROJECT_ROOT / (os.getenv("EXCLUDE_SILVER_PATH") or "random-defense/exclude_silver.txt")
-        gold_path = PROJECT_ROOT / (os.getenv("EXCLUDE_GOLD_PATH") or "random-defense/exclude_gold.txt")
+        silver_path = exclusion_path("s")
+        gold_path = exclusion_path("g")
 
         for path in (silver_path, gold_path):
             if not path.parent.is_dir():

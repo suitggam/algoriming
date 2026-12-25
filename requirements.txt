@@ -1,4 +1,4 @@
-selenium
+playwright
 python-dotenv
 pandas
 chardet

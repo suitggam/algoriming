@@ -1,5 +1,7 @@
 # 가상 환경
 .venv
+__pycache__/
+.algoriming/
 
 # 환경 변수
 .env
@@ -13,3 +15,4 @@ problemworkbooks_all_pages_edit.csv
 게시판 - 배열을 잘 써봅시다 댓글.txt
 문제집 목차.txt
 백준 문제집용 코드(수정본).txt
+problemworkbooks_all_pages.csv

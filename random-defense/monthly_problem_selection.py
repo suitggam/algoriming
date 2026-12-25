@@ -8,13 +8,14 @@ QUERIES = [
 ]
 
 
-def main():
-    credentials = load_credentials()
+def select_problems(credentials, tier):
     results = {}
-
+    excluded = set()
     for query in QUERIES:
+        if not query.startswith(f"*{tier}"):
+            continue
         print(f"[{query}] 검색 중", flush=True)
-        candidates = select_boj_problems(credentials, query, COMMON_EXCLUDED_TAGS, set(), limit=20)
+        candidates = select_boj_problems(credentials, query, COMMON_EXCLUDED_TAGS, excluded, limit=20)
         results[query] = [str(number) for number in candidates]
 
         print(f"[{query}] 상위 20개 문제 번호:")
@@ -22,6 +23,11 @@ def main():
         print("=" * 50)
 
     return results
+
+
+def main():
+    credentials = load_credentials()
+    return select_problems(credentials, "s") | select_problems(credentials, "g")
 
 
 if __name__ == "__main__":

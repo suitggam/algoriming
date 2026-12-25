@@ -7,18 +7,9 @@
 ## :couple:그룹 가입 대상
 알고리즘/자료구조를 공부하고자 하는 모든 분들은 가입 신청이 가능합니다. [SSAFY 정보방](https://open.kakao.com/o/g9PbnPph)에서 시작한 그룹이지만 많은 분들에게 도움이 됐으면 하는 마음에 모든 분의 가입 신청을 승인하고 있습니다.
 
-> [백준 알고리밍 그룹 5](https://www.acmicpc.net/group/24302) (모집 중)
-<details>
-<summary>인원 마감 그룹</summary>
+> [백준 알고리밍 그룹](https://acmicpc.net/group/22701)
 
-- [백준 알고리밍 그룹 4](https://www.acmicpc.net/group/23757) (인원 마감)
-
-- [백준 알고리밍 그룹 3](https://www.acmicpc.net/group/23668) (인원 마감)
-
-- [백준 알고리밍 그룹 2](https://www.acmicpc.net/group/23343) (인원 마감)
-
-- [백준 알고리밍 그룹 1](https://www.acmicpc.net/group/22701) (인원 마감)
-</details>
+[운영자용 랜덤 디펜스 갱신 및 문제집 관리 방법](random-defense/README.md)
 
 ## :clipboard:업데이트 내용
 <details open>
