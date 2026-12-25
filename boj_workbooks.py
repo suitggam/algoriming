@@ -179,24 +179,6 @@ class Workbooks:
         if self.inspect(book_id, title) != (title, description, numbers):
             raise WorkbookError(f"생성된 내용이 다릅니다. {title}")
 
-    def delete(self, book_id, title):
-        self.edit(book_id, title)
-        confirmed = []
-
-        def confirm(dialog):
-            if dialog.type == "prompt" and "삭제" in dialog.message:
-                confirmed.append(True)
-                dialog.accept("삭제합니다")
-            else:
-                dialog.dismiss()
-
-        self.page.once("dialog", confirm)
-        self.page.locator("#delete_button").click()
-        self.page.wait_for_url(SITE + self.list_path, wait_until="domcontentloaded")
-        self.check_url()
-        if not confirmed or urlsplit(self.page.url).path.rstrip("/") != self.list_path:
-            raise WorkbookError(f"삭제 결과를 확인할 수 없습니다. {title}")
-
 
 class WorkbookForm:
     def __init__(self, page, path):

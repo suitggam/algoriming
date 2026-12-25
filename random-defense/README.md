@@ -50,8 +50,9 @@ py.exe -3.12 -X utf8 ./random-defense/register_task.py --register
 
 ## 일괄 관리 도구
 
+정기 갱신과 별도로 문제집을 백업하거나 새로 만들 때 사용한다.
+
 - `group-make/list_copy.py`는 문제집을 `CSV_OUTPUT_PATH`에 내보낸다.
 - `group-make/list_make.py`는 그룹 번호 확인 후 `CSV_INPUT_PATH`의 역순으로 새 문제집을 생성한다.
-- `group-delete/list_delete.py`는 그룹 전체 삭제용이다. 확인 문구를 입력하면 목록에 있는 모든 문제집이 삭제된다. **정기 갱신에는 이 세 도구를 사용하지 않는다.**
 
 로컬 테스트는 `py.exe -3.12 -X utf8 -m unittest discover -s tests -v`로 실행한다.
