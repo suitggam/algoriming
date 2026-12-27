@@ -74,7 +74,7 @@ def fetch_problem_page(credentials, query, page, seed):
 
 
 def select_boj_problems(credentials, query, excluded_tags, excluded_ids, limit):
-    """백준 문제를 최대 limit개 선택하고 선택된 문제의 번호를 제외 집합에 추가한다."""
+    """백준에 한국어로 등록된 문제를 최대 limit개 선택하고 번호를 제외 집합에 추가한다."""
     selected = []
     # 같은 검색의 다음 페이지는 동일한 랜덤 시드를 사용한다.
     seed = uuid4().hex
@@ -87,6 +87,13 @@ def select_boj_problems(credentials, query, excluded_tags, excluded_ids, limit):
         problems = response["problems"]
         for problem in problems:
             if any(tag["key"] in excluded_tags for tag in problem["tags"]):
+                continue
+
+            # %ko 검색에는 다른 사이트에만 한국어판이 있는 문제도 포함된다.
+            if not any(
+                title["ojId"] == "boj" and title["language"] == "ko"
+                for title in problem.get("titles", [])
+            ):
                 continue
 
             # 같은 문제가 여러 백준 번호로 등록된 경우 기존 번호도 모두 확인한다.
